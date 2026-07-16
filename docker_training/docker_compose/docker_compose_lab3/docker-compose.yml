@@ -1,0 +1,15 @@
+version: '3.9'
+services:
+  sensor-server:
+    build:
+      context: ../../lab1_dockerfiles/server
+      dockerfile: Dockerfile
+    ports:
+      - "5000:5000"
+    volumes:
+      - sensor-data:/data
+    environment:
+      - DATA_FILE=/data/data.json
+
+volumes:
+  sensor-data:
